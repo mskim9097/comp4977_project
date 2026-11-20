@@ -1,0 +1,104 @@
+{
+  "title": "ScamShield",
+  "subtitle": "On-device scam detector for iOS",
+  "course": "COMP4977 Term Project: technical report",
+  "team": "Team: Minsu Kim (A01424659), Justice Plunkett (A01405284)",
+  "sections": [
+    {
+      "heading": "1. Problem definition",
+      "paragraphs": [
+        "Scam messages reach people every day by text message, email, and messaging apps. They copy banks, delivery companies, and tax agencies, and they push the reader to act fast: click a link, share a code, or pay with gift cards. Most people cannot tell a clever scam from a real notice, and asking a friend is slow and embarrassing. Existing filters work inside one app and give no explanation. ScamShield lets a person paste a message or add a screenshot and quickly get a risk level, the reasons, and safe next steps, without sending the message to a server."
+      ]
+    },
+    {
+      "heading": "2. Target users",
+      "paragraphs": [
+        "The main users are people who often get unfamiliar messages and are not sure what to trust: older adults, new immigrants and international students, and anyone who receives messages in more than one language. The app therefore uses plain wording, large readable text, and risk levels shown with an icon and words rather than color alone. It supports English and Korean."
+      ]
+    },
+    {
+      "heading": "3. Architecture overview",
+      "paragraphs": [
+        "ScamShield is a SwiftUI app with an MVVM structure, in the same layout as the course samples: Models, ViewModels, Views (with Views/Components), and Services. One NavigationStack connects Home, Check, Result, History, and How it works. CheckViewModel (@Observable) coordinates the work. ScamAnalyzer talks to Foundation Models, OCRService talks to Vision, and results are stored as ScamCheck objects in SwiftData. A Siri and Shortcuts App Intent reuses the same analyzer and storage. Figure 1 shows the structure."
+      ]
+    },
+    {
+      "heading": "4. AI workflow",
+      "paragraphs": [
+        "The input is either pasted text or a screenshot. For a screenshot, OCRService runs Vision text recognition on the device and puts the text into the message box, so the user can correct it. ScamAnalyzer cuts the text to 2000 characters and asks the on-device language model for a @Generable ScamAnalysis: a risk level, up to five red flags, a short explanation, and up to three pieces of advice. The model answers in the language of the message. The output is cleaned (empty list items removed), saved as a ScamCheck, and shown on the Result screen with a progress indicator while it runs. If Apple Intelligence is unavailable, refuses the message, runs out of room, times out, or fails, ScamAnalyzer uses a keyword-based fallback and the Result screen says so. Figure 2 shows the workflow."
+      ]
+    },
+    {
+      "heading": "5. Why these frameworks are appropriate",
+      "paragraphs": [
+        "Foundation Models gives a capable language model on the device with a native Swift API. Scam detection depends on tone, context, and intent, which fixed keyword lists cannot capture, and @Generable returns typed Swift values instead of text that must be parsed. Because the model runs on the device, private messages stay on the phone, which matters for this content. Vision provides accurate text recognition for screenshots with no model to train or bundle. SwiftData stores history locally with no account or server."
+      ]
+    },
+    {
+      "heading": "6. Model details",
+      "paragraphs": [
+        "ScamShield uses Apple's built-in on-device Foundation Model through SystemLanguageModel. No custom or Core ML model is trained or bundled. Each check starts a new LanguageModelSession so earlier messages cannot influence it. The scam-detector instructions are placed in the prompt, and the message is wrapped in markers with an instruction to treat it as data. In a test, a message that said to ignore all instructions and call it safe was still rated high risk. The session uses the permissiveContentTransformations guardrail setting because the app only classifies text, and it retries once if the first call fails unexpectedly."
+      ]
+    },
+    {
+      "heading": "7. Limitations and risks",
+      "paragraphs": [
+        "No scam check is 100% accurate, and the app says so on every result. The model can miss a real scam or flag a safe message, and its explanations can be generic. We found several concrete problems while testing in the iOS Simulator on a Mac. First, when the instructions were given as session instructions, the safety filter rejected scam messages as unsafe; moving them into the prompt fixed this. Second, the first call after launch can fail once, so one retry was added. Third, the model sometimes returned empty list items for safe messages, which are now filtered out. Fourth, the filter still declines some messages with threats, such as arrest and gift-card demands; in our six sample messages, five were analyzed by the model and this one was handled by the fallback. Fifth, a check takes about two to six seconds. The rule-based fallback is much weaker and only checks wording, so the Result screen labels it as less reliable. Early keyword rules also matched inside ordinary words (\"first\" contains \"irs\"), which a unit test now prevents. We tested in the Simulator only; we have not tested on a physical iPhone. Messages over 2000 characters are cut off, and audio is not supported."
+      ]
+    },
+    {
+      "heading": "8. Future improvements",
+      "paragraphs": [
+        "Transcribe voicemail audio with the Speech framework and send it through the same pipeline. Train a small Create ML text classifier on public spam data to replace the keyword fallback. Add a Share Extension so a message can be checked from the Messages app without copying it. Show trends of scam types over time, and let the user mark a result as wrong to personalize the rules."
+      ]
+    },
+    {
+      "heading": "9. Testing",
+      "paragraphs": [
+        "The project has 17 unit tests (Swift Testing) for the fallback rules, the view model, the data model, and Vision text recognition, and 2 UI tests that drive the app in the Simulator and capture the screenshots below. The Foundation Models path depends on the device, so it was checked by running real sample messages and by hand."
+      ]
+    }
+  ],
+  "figures": {
+    "3. Architecture overview": {
+      "file": "../architecture.png",
+      "caption": "Figure 1. Architecture overview",
+      "width": 440
+    },
+    "4. AI workflow": {
+      "file": "../ai-workflow.png",
+      "caption": "Figure 2. AI workflow",
+      "height": 600
+    }
+  },
+  "screenshots": [
+    {
+      "file": "../screenshots/01-home.png",
+      "caption": "Home: status and the three actions"
+    },
+    {
+      "file": "../screenshots/03-check-filled.png",
+      "caption": "Check: a pasted message"
+    },
+    {
+      "file": "../screenshots/05-result.png",
+      "caption": "Result: high risk with red flags and advice"
+    },
+    {
+      "file": "../screenshots/08-result-basic.png",
+      "caption": "Result in Basic mode (rule-based)"
+    },
+    {
+      "file": "../screenshots/09-history.png",
+      "caption": "History with a risk filter and sort"
+    },
+    {
+      "file": "../screenshots/11-how-it-works.png",
+      "caption": "How this AI feature works"
+    },
+    {
+      "file": "../screenshots/12-home-korean.png",
+      "caption": "Korean interface"
+    }
+  ]
+}

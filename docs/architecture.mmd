@@ -1,0 +1,30 @@
+flowchart TB
+    Views["<b>SwiftUI views</b><br/>Home, Check, Result, History, How it works<br/>(one NavigationStack)"]
+    VM["<b>CheckViewModel</b> (@Observable)"]
+    Intent["<b>CheckMessageIntent</b><br/>Siri and Shortcuts"]
+
+    Analyzer["<b>ScamAnalyzer</b>"]
+    OCR["<b>OCRService</b>"]
+    Rules["Rule-based fallback"]
+
+    FM["<b>Foundation Models</b><br/>on-device language model"]
+    Vision["<b>Vision</b><br/>text recognition"]
+    DB[("<b>SwiftData</b><br/>ScamCheck history")]
+
+    Views --> VM
+    Views -- "@Query" --> DB
+    VM --> OCR
+    VM --> Analyzer
+    VM --> DB
+    Intent --> Analyzer
+    Intent --> DB
+    OCR --> Vision
+    Analyzer --> FM
+    Analyzer -. "unavailable, refused, or error" .-> Rules
+
+    classDef ui fill:#EEF2FF,stroke:#4A35E8,color:#111
+    classDef svc fill:#ECFEFF,stroke:#0E7490,color:#111
+    classDef apple fill:#FFF7ED,stroke:#EA580C,color:#111
+    class Views,VM,Intent ui
+    class Analyzer,OCR,Rules svc
+    class FM,Vision,DB apple
