@@ -14,8 +14,10 @@ struct CheckView: View {
     @AppStorage("forceFallback") private var forceFallback = false
     @State private var viewModel = CheckViewModel()
     @State private var pickerItem: PhotosPickerItem?
-    @State private var result: ScamCheck?
     @FocusState private var isEditing: Bool
+
+    /// Called with the saved result so the root NavigationStack can show it.
+    var onResult: (ScamCheck) -> Void = { _ in }
 
     var body: some View {
         Form {
@@ -47,8 +49,11 @@ struct CheckView: View {
             Section {
                 Button {
                     Task {
-                        result = await viewModel.analyze(basicModeOnly: forceFallback,
-                                                         using: modelContext)
+                        if let check = await viewModel.analyze(basicModeOnly: forceFallback,
+                                                               using: modelContext) {
+                            onResult(check)
+                            viewModel.reset()   // start fresh when the user comes back
+                        }
                     }
                 } label: {
                     Text("Check this message")
@@ -88,13 +93,6 @@ struct CheckView: View {
                 await viewModel.loadScreenshot(data)
                 pickerItem = nil
             }
-        }
-        .navigationDestination(item: $result) { check in
-            ResultView(check: check)
-        }
-        .onChange(of: result) { _, newValue in
-            // Start fresh when the user comes back from the result screen.
-            if newValue == nil { viewModel.reset() }
         }
     }
 }

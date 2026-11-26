@@ -101,6 +101,37 @@ final class ScamShieldUITests: XCTestCase {
         snap("11-how-it-works")
     }
 
+    /// Tapping a History row must open the result once; one Back returns to History, a second Back to Home.
+    func testHistoryRowNavigation() throws {
+        let app = launch()
+
+        // Make sure History has an entry. Basic mode answers instantly.
+        XCTAssertTrue(card(app, "Check a message").waitForExistence(timeout: 15))
+        app.switches.firstMatch.tap()
+        card(app, "Check a message").tap()
+        enter(delivery, in: app)
+        app.buttons["Done"].tap()
+        app.buttons["Check this message"].tap()
+        waitForResult(in: app)
+        back(app)
+        back(app)
+        app.switches.firstMatch.tap()
+
+        card(app, "History").tap()
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5))
+
+        app.cells.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Result"].waitForExistence(timeout: 5), "Tapping a row should open the result")
+        snap("14-history-row-result")
+
+        back(app)
+        XCTAssertTrue(app.navigationBars["History"].waitForExistence(timeout: 5), "One Back should return to History")
+        XCTAssertFalse(app.navigationBars["Result"].exists, "Result should not be left on the stack")
+
+        back(app)
+        XCTAssertTrue(app.navigationBars["ScamShield"].waitForExistence(timeout: 5), "Second Back should return to Home")
+    }
+
     func testKoreanHome() throws {
         let app = launch(language: "ko", region: "KR")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "메시지 검사")).firstMatch.waitForExistence(timeout: 15))

@@ -31,25 +31,19 @@ struct HomeView: View {
                 StatusBannerView(isAppleIntelligenceAvailable: SystemLanguageModel.default.isAvailable,
                                  isBasicModeOn: forceFallback)
 
-                NavigationLink {
-                    CheckView()
-                } label: {
+                NavigationLink(value: Route.check) {
                     ActionCardView(title: "Check a message",
                                    subtitle: "Paste text or add a screenshot",
                                    systemImage: "magnifyingglass")
                 }
 
-                NavigationLink {
-                    HistoryView()
-                } label: {
+                NavigationLink(value: Route.history) {
                     ActionCardView(title: "History",
                                    subtitle: "See your earlier checks",
                                    systemImage: "clock.arrow.circlepath")
                 }
 
-                NavigationLink {
-                    HowItWorksView()
-                } label: {
+                NavigationLink(value: Route.howItWorks) {
                     ActionCardView(title: "How this AI feature works",
                                    subtitle: "What happens to your message",
                                    systemImage: "questionmark.circle")

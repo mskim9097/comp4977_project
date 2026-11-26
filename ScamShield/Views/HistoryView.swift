@@ -60,7 +60,7 @@ struct HistoryView: View {
             } else {
                 List {
                     ForEach(visibleChecks) { check in
-                        NavigationLink(value: check) {
+                        NavigationLink(value: Route.result(check)) {
                             HistoryRowView(check: check)
                         }
                     }
@@ -88,7 +88,9 @@ struct HistoryView: View {
 #Preview {
     NavigationStack {
         HistoryView()
-            .navigationDestination(for: ScamCheck.self) { ResultView(check: $0) }
+            .navigationDestination(for: Route.self) { route in
+                if case .result(let check) = route { ResultView(check: check) }
+            }
     }
     .modelContainer(PreviewData.container())
 }
