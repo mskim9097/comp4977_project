@@ -22,7 +22,7 @@ class ScamAnalyzer {
 
     private let log = Logger(subsystem: "ca.bcit.comp4977.ScamShield", category: "ScamAnalyzer")
 
-    /// Debug switch: always use the rule-based fallback, even when Apple Intelligence is available.
+    /// Basic mode switch: always use the rule-based fallback, even when Apple Intelligence is available.
     var forceFallback = false
 
     static let maxInputLength = 2000

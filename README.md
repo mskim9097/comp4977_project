@@ -30,11 +30,12 @@ check and tells the user that the result is less reliable.
 To use the screenshot feature in the simulator, drag `DemoSamples/scam_sms_screenshot.png` onto the
 simulator window to add it to Photos. More sample messages are in `DemoSamples/sample_messages.md`.
 
-To run the unit tests, press Cmd+U in Xcode, or run:
+To run all tests, press Cmd+U in Xcode. The unit tests take a few seconds; the UI tests drive the app in the
+Simulator and take a few minutes. To run only the unit tests from the command line:
 
 ```
 xcodebuild test -project ScamShield.xcodeproj -scheme ScamShield \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:ScamShieldTests
 ```
 
 ## Features
@@ -76,7 +77,6 @@ Model: Apple's built-in on-device Foundation Model. No custom model is trained o
 
 - No scam check is 100% accurate. The model can miss a real scam or flag a safe message.
 - The basic rule check is much less accurate than Apple Intelligence.
-- Apple Intelligence sometimes declines messages that contain threats, so the basic check is used.
 - A check takes roughly 2 to 6 seconds on the on-device model (measured in the Simulator on a Mac).
 - Apple Intelligence's safety filter refuses some messages, mostly ones with threats such as arrest or
   legal action. ScamShield then shows the basic rule-based result and says so.
@@ -88,7 +88,7 @@ Model: Apple's built-in on-device Foundation Model. No custom model is trained o
 ```
 ScamShield/
   ScamShieldApp.swift          App entry, SwiftData container
-  Models/                      ScamAnalysis (@Generable), ScamCheck (@Model), sample data for previews
+  Models/                      ScamAnalysis (@Generable), ScamCheck (@Model), Route (navigation), sample data for previews
   Services/                    ScamAnalyzer (Foundation Models + fallback), OCRService (Vision)
   ViewModels/                  CheckViewModel
   Views/                       ContentView (NavigationStack), Home, Check, Result, History, HowItWorks
@@ -96,6 +96,7 @@ ScamShield/
   Intents/                     CheckMessageIntent, ScamShieldShortcuts
   Localizable.xcstrings        English and Korean strings
 ScamShieldTests/               Unit tests (Swift Testing)
+ScamShieldUITests/             UI tests (XCTest) that drive the app in the Simulator
 DemoSamples/                   Sample messages and a sample screenshot
 docs/                          Architecture and AI workflow diagrams (PNG), app screenshots,
                                and the technical report (docs/report) and slides (docs/slides)
