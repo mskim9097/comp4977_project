@@ -97,8 +97,8 @@ ScamShield/
   Localizable.xcstrings        English and Korean strings
 ScamShieldTests/               Unit tests (Swift Testing)
 DemoSamples/                   Sample messages and a sample screenshot
-docs/                          Architecture and AI workflow diagrams (Mermaid sources .mmd and PNGs),
-                               app screenshots, and the technical report (docs/report)
+docs/                          Architecture and AI workflow diagrams (PNG), app screenshots,
+                               and the technical report (docs/report) and slides (docs/slides)
 ```
 
 Each view is in its own file and has a `#Preview` that uses sample data (no AI call).
