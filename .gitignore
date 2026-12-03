@@ -53,9 +53,5 @@ fastlane/test_output
 *.log
 .env
 
-# Build helpers for the report and slides (not needed to build or grade the app)
-docs/report/make_docx.js
-docs/report/content.json
-docs/slides/make_deck.js
-docs/mermaid-config.json
-docs/*.mmd
+# Report, slides, diagrams, and screenshots are submitted separately, not in the repo
+docs/

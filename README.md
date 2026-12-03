@@ -30,14 +30,6 @@ check and tells the user that the result is less reliable.
 To use the screenshot feature in the simulator, drag `DemoSamples/scam_sms_screenshot.png` onto the
 simulator window to add it to Photos. More sample messages are in `DemoSamples/sample_messages.md`.
 
-To run all tests, press Cmd+U in Xcode. The unit tests take a few seconds; the UI tests drive the app in the
-Simulator and take a few minutes. To run only the unit tests from the command line:
-
-```
-xcodebuild test -project ScamShield.xcodeproj -scheme ScamShield \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -only-testing:ScamShieldTests
-```
-
 ## Features
 
 - **Check a message**: paste text or add a screenshot. A progress indicator shows while the app reads and
@@ -95,11 +87,7 @@ ScamShield/
   Views/Components/            RiskBadge, ActionCard, StatusBanner, HistoryRow, BulletList
   Intents/                     CheckMessageIntent, ScamShieldShortcuts
   Localizable.xcstrings        English and Korean strings
-ScamShieldTests/               Unit tests (Swift Testing)
-ScamShieldUITests/             UI tests (XCTest) that drive the app in the Simulator
 DemoSamples/                   Sample messages and a sample screenshot
-docs/                          Architecture and AI workflow diagrams (PNG), app screenshots,
-                               and the technical report (docs/report) and slides (docs/slides)
 ```
 
 Each view is in its own file and has a `#Preview` that uses sample data (no AI call).
