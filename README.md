@@ -41,7 +41,7 @@ simulator window to add it to Photos. More sample messages are in `DemoSamples/s
 - **How this AI feature works**: an in-app explanation of the steps, privacy, the fallback, and limits.
 - **Basic mode**: a switch on the Home screen that forces the rule-based check. Useful for seeing the
   fallback while Apple Intelligence is on.
-- **Languages**: English and Korean (String Catalog). Korean messages are analyzed too.
+- **Languages**: English and Korean (String Catalog). The AI explanation is written in the app's language, and messages in either language can be analyzed.
 - **Accessibility**: risk levels are never shown by color alone, text scales with Dynamic Type, and
   VoiceOver labels are set on grouped elements.
 - **Shortcuts / Siri**: the "Check a message" App Intent is available in the Shortcuts app and to Siri.
